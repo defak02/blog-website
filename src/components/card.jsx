@@ -1,17 +1,23 @@
-export const Cards = (props) => {
-  return (
-    <div className="w-[272px]">
-      <img src="" alt="" className="mb-4" />
-      <div>
-        <span className="text-sm text-dray-500 text-[#444748]">
-          {" "}
-          DESIGN ᐧ 5 MIN{" "}
-        </span>
-      </div>
+import { newsData } from "@/data/newsData";
 
-      <h2 className="font-sans text-2xl font-bold mb-2 text-">{props.title}</h2>
-      <p> {props.desc}</p>
-      <p>{props.name}</p>
+export function NewsCard() {
+  return (
+    <div className="flex flex-wrap gap-6 p-6">
+      {newsData.map((item, index) => (
+        <div key={index} className="w-[272px]">
+          <img src={item.image} className="w-full h-36 object-cover mb-4" />
+
+          <p className="text-xs text-gray-500">
+            {item.category} · {item.time}
+          </p>
+
+          <h2 className="font-serif text-xl mb-2">{item.title}</h2>
+
+          <p className="text-sm text-gray-500 mb-4">{item.desc}</p>
+
+          <p className="text-xs">{item.author}</p>
+        </div>
+      ))}
     </div>
   );
-};
+}
